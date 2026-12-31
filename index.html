@@ -754,50 +754,19 @@ select:focus{border-color:var(--blue2);}
 }
 .btn-cta-outline:hover{background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.5);}
 
-/* ══════════════════════
-   PAYMENT PORTAL
-══════════════════════ */
-#payment-section{
-  display:none;
-  background:var(--off);
-  padding:80px 36px;
+/* In development label and the reservations note */
+.dev-note{
+  position:fixed;top:0;left:0;right:0;z-index:210;height:34px;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  background:#ffd54a;color:#14192b;font-size:13px;line-height:1.2;
+  padding:0 12px;text-align:center;
 }
-.pay-inner{max-width:1000px;margin:0 auto;}
-.pay-header{text-align:center;margin-bottom:44px;}
-.pay-stepper{
-  display:flex;justify-content:center;gap:0;
-  margin-bottom:40px;
-}
-.pay-step{
-  display:flex;align-items:center;gap:10px;
-  padding:12px 20px;font-family:'Oswald';font-size:12px;font-weight:400;
-  color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;
-  border-bottom:3px solid var(--silver);cursor:default;transition:all .3s;
-  position:relative;
-}
-.pay-step.active{color:var(--red);border-bottom-color:var(--red);}
-.pay-step.done{color:var(--blue2);border-bottom-color:var(--blue2);}
-.step-num{
-  width:24px;height:24px;border-radius:50%;
-  background:var(--silver);
-  display:flex;align-items:center;justify-content:center;
-  font-size:11px;font-weight:700;color:#fff;flex-shrink:0;
-  transition:background .3s;
-}
-.pay-step.active .step-num{background:var(--red);}
-.pay-step.done .step-num{background:var(--blue2);}
-.pay-body{
-  background:#fff;border:1.5px solid var(--silver);
-  border-radius:var(--r3);padding:40px;
-  box-shadow:0 12px 48px rgba(0,0,0,0.06);
-}
-.pay-field-group{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
-.pay-field{margin-bottom:20px;}
-.pay-label{
-  font-family:'Oswald';font-size:11px;font-weight:500;
-  color:var(--muted);letter-spacing:0.12em;text-transform:uppercase;
-  margin-bottom:8px;display:block;
-}
+nav{top:34px;}
+#hero{scroll-margin-top:110px;}
+#reservations{background:var(--off);padding:80px 36px;scroll-margin-top:100px;}
+.res-note{max-width:640px;margin:0 auto;text-align:center;}
+.res-note p{font-size:16px;line-height:1.7;color:var(--dark);margin-top:14px;}
+
 .pay-input{
   width:100%;padding:12px 16px;border-radius:var(--r);
   border:1.5px solid var(--silver);background:#fff;
@@ -805,68 +774,6 @@ select:focus{border-color:var(--blue2);}
   outline:none;transition:border-color .2s;
 }
 .pay-input:focus{border-color:var(--blue2);box-shadow:0 0 0 3px rgba(17,64,192,0.08);}
-.pay-row{display:flex;justify-content:space-between;align-items:center;margin-top:28px;}
-.btn-pay-back{
-  padding:12px 24px;border-radius:var(--r);
-  background:transparent;border:1.5px solid var(--silver);
-  color:var(--dark);font-family:'Oswald';font-size:13px;font-weight:400;
-  cursor:pointer;letter-spacing:0.07em;text-transform:uppercase;
-  transition:all .2s;
-}
-.btn-pay-back:hover{border-color:var(--muted);}
-.btn-pay-next{
-  padding:12px 32px;border-radius:var(--r);
-  background:var(--red);border:none;
-  color:#fff;font-family:'Oswald';font-size:14px;font-weight:600;
-  cursor:pointer;letter-spacing:0.08em;text-transform:uppercase;
-  box-shadow:0 4px 18px rgba(192,17,30,0.35);
-  transition:all .25s;
-}
-.btn-pay-next:hover{background:var(--red2);transform:translateY(-1px);}
-.pay-summary{
-  background:var(--off);border:1px solid var(--silver);
-  border-radius:var(--r2);padding:22px 24px;margin-top:24px;
-}
-.ps-title{font-family:'Oswald';font-size:13px;font-weight:600;color:var(--navy);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:14px;}
-.ps-row{
-  display:flex;justify-content:space-between;
-  padding:10px 0;border-bottom:1px solid var(--silver);
-  font-size:13.5px;
-}
-.ps-row:last-child{border-bottom:none;padding-bottom:0;}
-.ps-label{color:var(--muted);}
-.ps-value{font-family:'Share Tech Mono';font-size:14px;color:var(--navy);font-weight:400;}
-.ps-row.total .ps-value{color:var(--red2);font-size:16px;}
-.unit-pick-grid{
-  display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;
-  margin-bottom:24px;
-}
-.unit-pick-item{
-  padding:16px;border-radius:var(--r2);
-  border:2px solid var(--silver);background:#fff;
-  cursor:pointer;transition:all .2s;
-}
-.unit-pick-item.selected{border-color:var(--red);background:rgba(192,17,30,0.03);}
-.unit-pick-item:hover:not(.selected){border-color:var(--blue2);}
-.upi-name{font-family:'Oswald';font-size:16px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:0.03em;}
-.upi-price{font-family:'Share Tech Mono';font-size:16px;color:var(--red);margin-top:4px;}
-.upi-meta{font-size:11px;color:var(--muted);margin-top:3px;}
-/* Card input */
-.card-row{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px;}
-.card-icon{font-size:24px;margin-right:8px;vertical-align:middle;}
-
-/* Success */
-.success-box{text-align:center;padding:40px 20px;}
-.success-icon{font-size:68px;margin-bottom:18px;animation:countUp .6s ease both;}
-.success-h{font-family:'Oswald';font-size:32px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:10px;}
-.success-sub{font-size:15px;color:var(--dark);line-height:1.7;margin-bottom:28px;}
-.success-ref{
-  display:inline-flex;align-items:center;gap:8px;
-  background:var(--off);border:1px solid var(--silver);
-  border-radius:var(--r);padding:10px 20px;
-  font-family:'Share Tech Mono';font-size:15px;color:var(--navy);
-  margin-bottom:28px;
-}
 
 /* ══════════════════════
    FOOTER
@@ -913,12 +820,11 @@ footer::before{content:'';display:block;height:3px;background:linear-gradient(90
   .footer-grid{grid-template-columns:1fr 1fr;gap:32px;}
 }
 @media(max-width:768px){
-  nav .nav-links,.nav-right .btn-ghost{display:none;}
+  nav .nav-links,.nav-right{display:none;}
   .section{padding:64px 20px;}
   .hero-stats{flex-direction:column;}
   .hst{border-right:none;border-bottom:1px solid rgba(255,255,255,0.06);}
-  .pay-field-group,.card-row{grid-template-columns:1fr;}
-  .pay-stepper{flex-wrap:wrap;}
+  .dev-note{font-size:12px;}
   .showcase-cap{padding:30px 20px 18px;}
   .showcase-cap h3{font-size:22px;}
   .showcase img{max-height:300px;}
@@ -930,6 +836,9 @@ footer::before{content:'';display:block;height:3px;background:linear-gradient(90
 
 <!-- TOAST CONTAINER -->
 <div id="toastWrap"></div>
+
+<!-- IN DEVELOPMENT LABEL -->
+<div class="dev-note" role="note"><strong>In development.</strong> This is a preview. Reservations are not open.</div>
 
 <!-- NAV -->
 <nav id="nav">
@@ -950,7 +859,7 @@ footer::before{content:'';display:block;height:3px;background:linear-gradient(90
     </div>
     <div class="nav-right">
       <button class="btn-ghost" onclick="scrollToS('calculator')">Payment Calc</button>
-      <button class="btn-cta" onclick="openPayment()">Reserve Now →</button>
+      <button class="btn-cta" onclick="scrollToS('reservations')">Reservations</button>
     </div>
   </div>
 </nav>
@@ -972,7 +881,7 @@ footer::before{content:'';display:block;height:3px;background:linear-gradient(90
           <span class="h-star">★</span>
           <span class="h-star">★</span>
         </div>
-        <span class="live-badge"><span class="live-dot"></span>Now Accepting Reservations · Fayetteville, NC</span>
+        <span class="live-badge"><span class="live-dot"></span>In Development · Fayetteville, NC</span>
       </div>
       <h1 class="fa2 hero-h1">
         US<br>
@@ -1282,7 +1191,7 @@ footer::before{content:'';display:block;height:3px;background:linear-gradient(90
           <div class="cr"><span class="cr-label">Move-In Total</span><span class="cr-value" id="crMoveIn">$2,900</span></div>
           <div class="cr total"><span class="cr-label">Total Lease Value</span><span class="cr-value" id="crTotal">$17,400</span></div>
         </div>
-        <button class="calc-proceed" onclick="openPayment()">Proceed to Reservation →</button>
+        <button class="calc-proceed" onclick="scrollToS('reservations')">About Reservations →</button>
       </div>
     </div>
   </div>
@@ -1355,218 +1264,23 @@ footer::before{content:'';display:block;height:3px;background:linear-gradient(90
 <!-- CTA BANNER -->
 <div class="cta-banner" id="cta-banner">
   <div class="cta-banner-inner">
-    <div class="eyebrow gold" style="justify-content:center;margin-bottom:14px;">Limited Units Available</div>
+    <div class="eyebrow gold" style="justify-content:center;margin-bottom:14px;">In Development</div>
     <h2 class="cta-h2">Your Home In The<br><span class="outline">Heart of Sport</span></h2>
-    <p class="cta-sub">Secure your unit today with a fully refundable reservation deposit. Join America's most exciting mixed-use sports destination.</p>
+    <p class="cta-sub">Have a look around the venues and the residences while the site is in development.</p>
     <div class="cta-btns">
-      <button class="btn-cta-white" onclick="openPayment()">Reserve Your Unit →</button>
+      <button class="btn-cta-white" onclick="scrollToS('residences')">Browse Residences →</button>
       <button class="btn-cta-outline" onclick="scrollToS('venues')">Tour the Venues</button>
     </div>
   </div>
 </div>
 
-<!-- PAYMENT PORTAL -->
-<section id="payment-section">
-  <div class="pay-inner">
-    <div class="pay-header">
-      <div class="eyebrow" style="justify-content:center;">Secure Reservation</div>
-      <h2 class="sec-title" style="text-align:center;">Reserve Your Unit</h2>
-    </div>
-    <div class="pay-stepper">
-      <div class="pay-step active" id="step1tab"><div class="step-num">1</div>Contact</div>
-      <div class="pay-step" id="step2tab"><div class="step-num">2</div>Select Unit</div>
-      <div class="pay-step" id="step3tab"><div class="step-num">3</div>Payment</div>
-      <div class="pay-step" id="step4tab"><div class="step-num">4</div>Confirm</div>
-    </div>
-
-    <!-- STEP 1: CONTACT -->
-    <div id="payStep1" class="pay-body">
-      <div style="margin-bottom:24px;">
-        <div style="font-family:'Oswald';font-size:20px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:6px;">Personal Information</div>
-        <div style="font-size:14px;color:var(--muted);">Tell us a little about yourself. All information is kept strictly confidential.</div>
-      </div>
-      <div class="pay-field-group">
-        <div class="pay-field">
-          <label class="pay-label">First Name</label>
-          <input type="text" class="pay-input" id="fname" placeholder="John"/>
-        </div>
-        <div class="pay-field">
-          <label class="pay-label">Last Name</label>
-          <input type="text" class="pay-input" id="lname" placeholder="Smith"/>
-        </div>
-      </div>
-      <div class="pay-field-group">
-        <div class="pay-field">
-          <label class="pay-label">Email Address</label>
-          <input type="email" class="pay-input" id="email" placeholder="john@example.com"/>
-        </div>
-        <div class="pay-field">
-          <label class="pay-label">Phone Number</label>
-          <input type="tel" class="pay-input" id="phone" placeholder="(555) 000-0000"/>
-        </div>
-      </div>
-      <div class="pay-field-group">
-        <div class="pay-field">
-          <label class="pay-label">Current City</label>
-          <input type="text" class="pay-input" id="city" placeholder="Fayetteville, NC"/>
-        </div>
-        <div class="pay-field">
-          <label class="pay-label">Intended Move-In</label>
-          <input type="date" class="pay-input" id="movein"/>
-        </div>
-      </div>
-      <div class="pay-row">
-        <button class="btn-pay-back" onclick="closePayment()">← Back to Site</button>
-        <button class="btn-pay-next" onclick="payNext(2)">Select Your Unit →</button>
-      </div>
-    </div>
-
-    <!-- STEP 2: SELECT UNIT -->
-    <div id="payStep2" class="pay-body" style="display:none;">
-      <div style="margin-bottom:24px;">
-        <div style="font-family:'Oswald';font-size:20px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:6px;">Choose Your Residence</div>
-        <div style="font-size:14px;color:var(--muted);">Select the unit type you'd like to reserve. All units include full amenity access.</div>
-      </div>
-      <div class="unit-pick-grid" id="unitPickGrid"></div>
-      <div class="pay-field">
-        <label class="pay-label">Preferred Lease Term</label>
-        <select class="pay-input" id="please" onchange="updatePaySummary()" style="padding:11px 14px;">
-          <option value="6 months">6 Months</option>
-          <option value="12 months" selected>12 Months</option>
-          <option value="18 months">18 Months</option>
-          <option value="24 months">24 Months</option>
-          <option value="36 months">36 Months</option>
-        </select>
-      </div>
-      <div class="pay-summary">
-        <div class="ps-title">Reservation Summary</div>
-        <div class="ps-row"><span class="ps-label">Selected Unit</span><span class="ps-value" id="ss-unit">—</span></div>
-        <div class="ps-row"><span class="ps-label">Monthly Rent</span><span class="ps-value" id="ss-rent">—</span></div>
-        <div class="ps-row"><span class="ps-label">Lease Term</span><span class="ps-value" id="ss-term">12 months</span></div>
-        <div class="ps-row"><span class="ps-label">Security Deposit</span><span class="ps-value" id="ss-dep">—</span></div>
-        <div class="ps-row total"><span class="ps-label">Reservation Deposit (Refundable)</span><span class="ps-value" id="ss-total">$500</span></div>
-      </div>
-      <div class="pay-row">
-        <button class="btn-pay-back" onclick="payNext(1)">← Back</button>
-        <button class="btn-pay-next" onclick="payNext(3)">Enter Payment →</button>
-      </div>
-    </div>
-
-    <!-- STEP 3: PAYMENT -->
-    <div id="payStep3" class="pay-body" style="display:none;">
-      <div style="margin-bottom:24px;">
-        <div style="font-family:'Oswald';font-size:20px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:6px;">Payment Information</div>
-        <div style="font-size:14px;color:var(--muted);">Secure $500 refundable reservation deposit. Your card will not be charged until lease signing.</div>
-      </div>
-      <div style="display:flex;gap:10px;margin-bottom:20px;">
-        <span style="font-size:20px;">💳</span>
-        <span style="font-size:20px;">🏦</span>
-        <span style="font-size:20px;">📱</span>
-        <span style="font-size:12px;color:var(--muted);align-self:center;margin-left:4px;">We accept all major payment methods</span>
-      </div>
-      <div style="display:flex;gap:12px;margin-bottom:22px;">
-        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:14px;color:var(--dark);">
-          <input type="radio" name="paymethod" value="card" checked onchange="togglePayMethod(this)"/> Credit / Debit Card
-        </label>
-        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:14px;color:var(--dark);">
-          <input type="radio" name="paymethod" value="ach" onchange="togglePayMethod(this)"/> Bank Transfer (ACH)
-        </label>
-        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:14px;color:var(--dark);">
-          <input type="radio" name="paymethod" value="wire" onchange="togglePayMethod(this)"/> Wire Transfer
-        </label>
-      </div>
-      <!-- Card fields -->
-      <div id="cardFields">
-        <div class="pay-field">
-          <label class="pay-label">Name on Card</label>
-          <input type="text" class="pay-input" id="cardname" placeholder="John Smith"/>
-        </div>
-        <div class="pay-field">
-          <label class="pay-label">Card Number</label>
-          <input type="text" class="pay-input" id="cardnum" placeholder="0000 0000 0000 0000" maxlength="19" oninput="fmtCard(this)"/>
-        </div>
-        <div class="card-row">
-          <div class="pay-field">
-            <label class="pay-label">Expiry</label>
-            <input type="text" class="pay-input" id="cardexp" placeholder="MM / YY" maxlength="7" oninput="fmtExp(this)"/>
-          </div>
-          <div class="pay-field">
-            <label class="pay-label">CVV</label>
-            <input type="password" class="pay-input" id="cardcvv" placeholder="•••" maxlength="4"/>
-          </div>
-          <div class="pay-field">
-            <label class="pay-label">Zip Code</label>
-            <input type="text" class="pay-input" id="cardzip" placeholder="28301" maxlength="5"/>
-          </div>
-        </div>
-      </div>
-      <!-- ACH fields -->
-      <div id="achFields" style="display:none;">
-        <div class="pay-field-group">
-          <div class="pay-field">
-            <label class="pay-label">Bank Routing Number</label>
-            <input type="text" class="pay-input" placeholder="9-digit routing number" maxlength="9"/>
-          </div>
-          <div class="pay-field">
-            <label class="pay-label">Account Number</label>
-            <input type="text" class="pay-input" placeholder="Account number"/>
-          </div>
-        </div>
-        <div class="pay-field">
-          <label class="pay-label">Account Type</label>
-          <select class="pay-input" style="padding:11px 14px;">
-            <option>Checking</option>
-            <option>Savings</option>
-          </select>
-        </div>
-      </div>
-      <!-- Wire fields -->
-      <div id="wireFields" style="display:none;">
-        <div style="background:var(--off);border:1px solid var(--silver);border-radius:var(--r2);padding:22px;margin-bottom:20px;">
-          <div style="font-family:'Oswald';font-size:14px;font-weight:600;color:var(--navy);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:14px;">Wire Transfer Instructions</div>
-          <div style="display:flex;flex-direction:column;gap:8px;font-size:13.5px;color:var(--dark);">
-            <div><strong>Bank:</strong> First National Bank of NC</div>
-            <div><strong>ABA/Routing:</strong> 053000219</div>
-            <div><strong>Account:</strong> 4728810034</div>
-            <div><strong>Account Name:</strong> MAQ Group LLC</div>
-            <div><strong>Reference:</strong> <span style="font-family:'Share Tech Mono';">USSC-RESERVATION</span></div>
-          </div>
-        </div>
-      </div>
-      <div style="background:rgba(17,64,192,0.04);border:1px solid rgba(17,64,192,0.15);border-radius:var(--r);padding:12px 16px;margin-bottom:22px;display:flex;gap:10px;align-items:center;">
-        <span style="font-size:16px;">🔒</span>
-        <span style="font-size:12.5px;color:var(--muted);">256-bit SSL encryption. Your payment information is never stored on our servers. PCI-DSS compliant processing.</span>
-      </div>
-      <div class="pay-row">
-        <button class="btn-pay-back" onclick="payNext(2)">← Back</button>
-        <button class="btn-pay-next" onclick="payNext(4)">Confirm Reservation — $500 →</button>
-      </div>
-    </div>
-
-    <!-- STEP 4: CONFIRMATION -->
-    <div id="payStep4" class="pay-body" style="display:none;">
-      <div class="success-box">
-        <div class="success-icon">🎉</div>
-        <div class="success-h">Reservation Confirmed!</div>
-        <p class="success-sub">Your reservation has been received. A leasing agent will contact you within 24 hours to finalize your lease agreement and schedule your tour.</p>
-        <div class="success-ref">
-          <span>Confirmation #</span>
-          <span id="confirmRef" style="color:var(--red2);">USSC-2026-00471</span>
-          <button onclick="copyRef()" style="background:none;border:none;cursor:pointer;font-size:14px;" title="Copy">📋</button>
-        </div>
-        <div class="pay-summary" style="max-width:480px;margin:0 auto 28px;text-align:left;">
-          <div class="ps-title">Reservation Details</div>
-          <div class="ps-row"><span class="ps-label">Unit Reserved</span><span class="ps-value" id="conf-unit">—</span></div>
-          <div class="ps-row"><span class="ps-label">Lease Term</span><span class="ps-value" id="conf-term">—</span></div>
-          <div class="ps-row"><span class="ps-label">Monthly Rent</span><span class="ps-value" id="conf-rent">—</span></div>
-          <div class="ps-row total"><span class="ps-label">Reservation Deposit</span><span class="ps-value">$500.00</span></div>
-        </div>
-        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
-          <button class="btn-hero-primary" onclick="closePayment()">Back to Home</button>
-          <button class="btn-hero-secondary" onclick="showToast('Confirmation sent to your email! 📧','✅')" style="border:1.5px solid var(--silver);color:var(--navy);">Email Confirmation</button>
-        </div>
-      </div>
-    </div>
+<!-- RESERVATIONS: not open. Add a form here only when it reaches a real person. -->
+<section id="reservations">
+  <div class="res-note">
+    <div class="eyebrow" style="justify-content:center;">Reservations</div>
+    <h2 class="sec-title" style="text-align:center;">Not Open Yet</h2>
+    <p>This site is in development. You can't reserve a unit here, and we don't take payments or deposits on this page.</p>
+    <p>Anything shown here, prices included, may still change.</p>
   </div>
 </section>
 
@@ -1614,10 +1328,8 @@ footer::before{content:'';display:block;height:3px;background:linear-gradient(90
       <div class="f-col-title">Contact</div>
       <div class="f-links">
         <span class="f-link">📍 Fayetteville, NC 28301</span>
-        <span class="f-link">📞 (910) 555-0194</span>
-        <span class="f-link">✉️ info@ussportscomplex.com</span>
         <span class="f-link" onclick="scrollToS('calculator')">Payment Calculator</span>
-        <span class="f-link" onclick="openPayment()">Reserve a Unit</span>
+        <span class="f-link" onclick="scrollToS('reservations')">Reservations</span>
       </div>
     </div>
   </div>
@@ -1785,7 +1497,7 @@ const TICK_ITEMS = [
   "💪 Olympic Training Facilities",
   "🛎 24/7 Concierge Service",
   "📍 Adjacent to Fort Liberty",
-  "🌟 Now Accepting Reservations",
+  "🚧 Site in Development",
 ];
 
 /* ═══════════════════════════════════
@@ -1848,7 +1560,7 @@ const TICK_ITEMS = [
         <div class="venue-spec">${v.spec}</div>
         <div class="venue-chips">${chips}</div>
         <div class="venue-desc">${v.desc}</div>
-        <button class="venue-cta" onclick="showToast('Booking inquiry sent for ${v.name}! 🏟','📩')">Book This Venue →</button>
+        <button class="venue-cta" onclick="showToast('Venue booking is not open yet','🚧')">Booking Not Open Yet</button>
       </div>`;
     g.appendChild(d);
   });
@@ -1875,7 +1587,7 @@ const TICK_ITEMS = [
           <span class="res-met">📐 ${r.sqft} sqft</span>
         </div>
         <div class="res-desc">${r.desc}</div>
-        <button class="res-cta" onclick="openPayment('${r.name}','${r.price}')">Reserve This Unit →</button>
+        <button class="res-cta" onclick="scrollToS('reservations')">About Reservations →</button>
       </div>`;
     g.appendChild(d);
   });
@@ -1943,89 +1655,6 @@ function updateCalc(){
   document.getElementById('crTotal').textContent = '$'+(rent*term).toLocaleString();
 }
 updateCalc();
-
-/* ═══════════════════════════════════
-   PAYMENT PORTAL
-═══════════════════════════════════ */
-let selectedUnit = {name:'Studio Loft',price:'$1,450'};
-
-function openPayment(name,price){
-  if(name){selectedUnit={name,price};}
-  document.getElementById('payment-section').style.display='block';
-  document.getElementById('cta-banner').style.display='none';
-  payNext(1);
-  setTimeout(()=>document.getElementById('payment-section').scrollIntoView({behavior:'smooth'}),100);
-}
-
-function closePayment(){
-  document.getElementById('payment-section').style.display='none';
-  document.getElementById('cta-banner').style.display='block';
-}
-
-function buildUnitPicker(){
-  const g = document.getElementById('unitPickGrid');
-  g.innerHTML='';
-  RESIDENCES.forEach(r=>{
-    const isSel = r.name===selectedUnit.name;
-    const d = document.createElement('div');
-    d.className='unit-pick-item'+(isSel?' selected':'');
-    d.innerHTML=`<div class="upi-name">${r.name}</div><div class="upi-price">${r.price}/mo</div><div class="upi-meta">${r.sqft} sqft · ${r.beds}</div>`;
-    d.onclick=()=>{selectedUnit={name:r.name,price:r.price};buildUnitPicker();updatePaySummary();};
-    g.appendChild(d);
-  });
-  updatePaySummary();
-}
-
-function updatePaySummary(){
-  document.getElementById('ss-unit').textContent = selectedUnit.name;
-  document.getElementById('ss-rent').textContent = selectedUnit.price+'/mo';
-  const lease = document.getElementById('please')?.value||'12 months';
-  document.getElementById('ss-term').textContent = lease;
-  const rentNum = parseInt(selectedUnit.price.replace(/\D/g,''));
-  document.getElementById('ss-dep').textContent = '$'+rentNum.toLocaleString();
-  document.getElementById('ss-total').textContent = '$500';
-}
-
-function payNext(step){
-  [1,2,3,4].forEach(n=>{
-    document.getElementById('payStep'+n).style.display = n===step?'block':'none';
-    const tab = document.getElementById('step'+n+'tab');
-    tab.className = 'pay-step'+(n===step?' active':n<step?' done':'');
-  });
-  if(step===2) buildUnitPicker();
-  if(step===4){
-    const ref='USSC-2026-'+(Math.floor(Math.random()*90000)+10000);
-    document.getElementById('confirmRef').textContent = ref;
-    document.getElementById('conf-unit').textContent = selectedUnit.name;
-    document.getElementById('conf-term').textContent = document.getElementById('please')?.value||'12 months';
-    document.getElementById('conf-rent').textContent = selectedUnit.price+'/mo';
-    showToast('Reservation confirmed! Check your email 🎉','✅');
-  }
-}
-
-function togglePayMethod(el){
-  document.getElementById('cardFields').style.display = el.value==='card'?'block':'none';
-  document.getElementById('achFields').style.display = el.value==='ach'?'block':'none';
-  document.getElementById('wireFields').style.display = el.value==='wire'?'block':'none';
-}
-
-/* ═══════════════════════════════════
-   CARD FORMATTING
-═══════════════════════════════════ */
-function fmtCard(el){
-  let v=el.value.replace(/\D/g,'').substring(0,16);
-  el.value=v.replace(/(.{4})/g,'$1 ').trim();
-}
-function fmtExp(el){
-  let v=el.value.replace(/\D/g,'').substring(0,4);
-  if(v.length>=2) v=v.substring(0,2)+' / '+v.substring(2);
-  el.value=v;
-}
-function copyRef(){
-  const ref=document.getElementById('confirmRef').textContent;
-  navigator.clipboard?.writeText(ref);
-  showToast('Confirmation # copied!','📋');
-}
 
 /* ═══════════════════════════════════
    TOAST
